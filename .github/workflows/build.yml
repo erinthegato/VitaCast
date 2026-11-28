@@ -1,0 +1,26 @@
+name: Build VitaCast
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: vitasdk/vitasdk:latest
+    steps:
+      - name: Install build tools
+        run: apk add --no-cache cmake make git || true
+
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          cmake -B build
+          cmake --build build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vitacast
+          path: build/vitacast.suprx
